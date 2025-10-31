@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Solwave — Ultimate Exam Hub (All India)</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-800:#003366; --blue-700:#0056b3; --blue-600:#007bff; --accent:#ffdd57;
+    --card-bg: #ffffff; --page-bg:#f4fbff; --muted:#5b6b80;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,system-ui,Arial,sans-serif;background:var(--page-bg);color:#0b2540;line-height:1.45}
+  header{background:linear-gradient(90deg,var(--blue-800),var(--blue-600));color:white;padding:20px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo-wrap{display:flex;align-items:center;gap:12px}
+  .logo-svg{width:64px;height:64px;flex:0 0 64px}
+  h1{font-size:24px;margin:0;font-weight:700;letter-spacing:0.2px}
+  .tagline{font-size:13px;opacity:0.95}
+  nav{background:rgba(0,0,0,0.02);padding:10px 16px;position:sticky;top:0;z-index:60;border-bottom:1px solid rgba(0,0,0,0.04)}
+  .nav-inner{max-width:1200px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .nav-link{padding:8px 12px;border-radius:8px;color:var(--blue-800);text-decoration:none;font-weight:600}
+  .nav-link:hover{background:linear-gradient(90deg,rgba(0,86,179,0.08),rgba(0,123,255,0.06));color:var(--blue-700)}
+  main{max-width:1200px;margin:24px auto;padding:0 16px}
+  .hero{background:linear-gradient(180deg,rgba(0,86,179,0.06),transparent);padding:28px;border-radius:12px;display:flex;gap:20px;align-items:center}
+  .hero-left{flex:1}
+  .hero h2{margin:0;font-size:28px;color:var(--blue-800)}
+  .hero p{margin:8px 0;color:var(--muted)}
+  .cta-row{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--blue-700);color:white;padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:700}
+  .btn.secondary{background:white;color:var(--blue-700);border:1px solid rgba(3,37,76,0.06)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--card-bg);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(8,30,63,0.06);border:1px solid rgba(3,37,76,0.03)}
+  h3{margin:0 0 8px 0;color:var(--blue-800)}
+  p.small{margin:0;color:var(--muted);font-size:14px}
+  .links{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .resource{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-radius:8px;background:linear-gradient(180deg,rgba(0,123,255,0.03),transparent)}
+  .resource a{color:var(--blue-800);text-decoration:none;font-weight:600}
+  .chip{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(0,86,179,0.08);color:var(--blue-700);font-weight:700}
+  footer{max-width:1200px;margin:28px auto 60px;padding:18px;color:white;background:linear-gradient(90deg,var(--blue-800),var(--blue-600));border-radius:10px;text-align:center}
+  .plan-box{background:linear-gradient(90deg,rgba(0,123,255,0.06),transparent);padding:12px;border-radius:10px}
+  pre{white-space:pre-wrap;font-family:inherit;background:#0b2540;color:#d8eefc;padding:12px;border-radius:8px}
+  /* caption animation styles (header + footer) */
+  .solwave-caption{
+    font-family:"Dancing Script",cursive;
+    color:white;
+    font-size:16px;
+    margin-top:6px;
+    display:block;
+    animation:captionPulse 4s ease-in-out infinite;
+  }
+  @keyframes captionPulse{
+    0%,100% { opacity:0.88; transform:scale(1); filter:drop-shadow(0 0 2px rgba(255,220,87,0.2)); }
+    50% { opacity:1; transform:scale(1.04); filter:drop-shadow(0 0 8px rgba(255,220,87,0.45)); }
+  }
+  footer .solwave-caption{font-size:18px;color:white;margin-bottom:8px}
+  /* responsive tweaks */
+  @media (max-width:720px){ .hero{flex-direction:column;align-items:flex-start} h1{font-size:20px} .nav-inner{justify-content:flex-start} .logo-svg{width:56px;height:56px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <!-- Inline SVG logo: sun + wave + S-shaped wave (kept same as your original) -->
+    <svg class="logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solwave logo">
+      <defs>
+        <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+        <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+      </defs>
+      <!-- sun -->
+      <circle cx="32" cy="18" r="10" fill="url(#gB)" />
+      <!-- rays -->
+      <g transform="translate(32,18)">
+        <rect x="-1" y="-16" width="2" height="6" rx="1" fill="#f97316" transform="rotate(0)"/>
+        <rect x="-1" y="-16" width="2" height="6" rx="1" fill="#f97316" transform="rotate(45)"/>
+        <rect x="-1" y="-16" width="2" height="6" rx="1" fill="#f97316" transform="rotate(90)"/>
+        <rect x="-1" y="-16" width="2" height="6" rx="1" fill="#f97316" transform="rotate(135)"/>
+      </g>
+      <!-- wave -->
+      <path d="M0 44 C12 32, 22 36, 32 36 C42 36, 54 32, 64 44 L64 64 L0 64 Z" fill="url(#gA)"/>
+      <path d="M0 52 C12 44, 24 48, 32 48 C40 48, 52 44, 64 52" stroke="white" stroke-width="1.5" fill="none" opacity="0.7"/>
+    </svg>
+
+    <div>
+      <h1>Solwave</h1>
+      <!-- ADDED: solwave caption in header (animated cursive) -->
+      <span class="solwave-caption">To the one who makes the sky and the sunset eternal ✨</span>
+      <div class="tagline">Complete exam hub — Boards, College & Competitive | Resources • Plans • Strategies</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-link" href="#hero">Home</a>
+    <a class="nav-link" href="#boards">10th & Inter</a>
+    <a class="nav-link" href="#btech">B.Tech</a>
+    <a class="nav-link" href="#competitive">UPSC / Competitive</a>
+    <a class="nav-link" href="#jee-neet">JEE / NEET</a>
+    <a class="nav-link" href="#gate">GATE</a>
+    <a class="nav-link" href="#ssc-banking">SSC & Banking</a>
+    <a class="nav-link" href="#cat">CAT</a>
+    <a class="nav-link" href="#library">Library</a>
+    <a class="nav-link" href="#plans">Study Plans</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="hero" class="hero">
+    <div class="hero-left">
+      <h2>One hub for every Indian exam — Solwave</h2>
+      <p>Model papers, official PDFs, verified notes, video playlists, and exam-focused study plans — curated & organized so you don't waste time searching.</p>
+
+      <div class="cta-row">
+        <a class="btn" href="#plans">Get a Study Plan</a>
+        <a class="btn secondary" href="#library">Open Resource Library</a>
+      </div>
+
+      <div style="margin-top:14px" class="plan-box">
+        <strong>Quick tip:</strong> Start with syllabus mapping (30%) → Core concepts (40%) → Timed practice (20%) → Revision & mocks (10%).
+      </div>
+    </div>
+
+    <div style="min-width:260px" class="card">
+      <h3>fast links</h3>
+      <p class="small">Open the most important official sites quickly</p>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+        <a class="resource" href="https://www.upsc.gov.in" target="_blank"><span>UPSC — Official</span><span class="chip">UPSC</span></a>
+        <a class="resource" href="https://nta.ac.in" target="_blank"><span>NTA — Official (JEE/NEET)</span><span class="chip">NTA</span></a>
+        <a class="resource" href="https://epathshala.nic.in" target="_blank"><span>ePathshala — NCERT Books</span><span class="chip">NCERT</span></a>
+        <a class="resource" href="https://ndl.iitkgp.ac.in" target="_blank"><span>NDLI — National Digital Library</span><span class="chip">NDLI</span></a>
+        <a class="resource" href="https://nptel.ac.in" target="_blank"><span>NPTEL — Free Video Courses</span><span class="chip">NPTEL</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10th & Intermediate -->
+  <section id="boards">
+    <h3>📘 10th & Intermediate (Boards)</h3>
+    <div class="card">
+      <p class="small">Focus: Finish NCERT (where applicable), solve past 10 years' board papers, and make concise one-page revision sheets for each chapter.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://epathshala.nic.in" target="_blank">NCERT / ePathshala (official textbooks)</a><span class="chip">NCERT</span></div>
+        <div class="resource"><a href="https://ndl.iitkgp.ac.in" target="_blank">NDLI — Downloadable books & notes</a><span class="chip">NDLI</span></div>
+        <div class="resource"><a href="https://www.youtube.com/user/khanacademyhindi" target="_blank">Khan Academy (concept videos)</a><span class="chip">Video</span></div>
+        <div class="resource"><a href="https://www.learncbse.in/cbse-past-papers/" target="_blank">CBSE Past Year Question Papers (solved)</a><span class="chip">Past Papers</span></div>
+        <div class="resource"><a href="https://byjus.com/ncert-solutions-class-10-maths/" target="_blank">BYJU'S — NCERT Solutions & practice</a><span class="chip">Notes</span></div>
+      </div>
+      <div style="margin-top:12px">
+        <strong>Board Exam Strategy (30-day crash)</strong>
+        <ol style="margin:8px 0 0 18px">
+          <li>Days 1–10: Finish core chapters + summarize.</li>
+          <li>Days 11–20: Solve past papers & topic-wise practice.</li>
+          <li>Days 21–27: Timed full-length papers.</li>
+          <li>Days 28–30: Quick revision & rest.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- B.Tech -->
+  <section id="btech">
+    <h3>💻 B.Tech / College</h3>
+    <div class="card">
+      <p class="small">Focus: Concepts, lab practice, coding problems (for CS), and understanding past semester patterns.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://nptel.ac.in" target="_blank">NPTEL — Video lectures from IITs</a><span class="chip">Courses</span></div>
+        <div class="resource"><a href="https://www.geeksforgeeks.org" target="_blank">GeeksforGeeks — Notes, practice & interview prep</a><span class="chip">Practice</span></div>
+        <div class="resource"><a href="https://www.coursera.org" target="_blank">Coursera — University courses (free & paid)</a><span class="chip">MOOC</span></div>
+        <div class="resource"><a href="https://github.com" target="_blank">GitHub — Projects & example repos</a><span class="chip">Projects</span></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>Semester prep tips</strong>
+        <ul style="margin:8px 0 0 18px">
+          <li>Maintain a lab-log & short viva answers.</li>
+          <li>Use version control for code assignments.</li>
+          <li>Weekly mini-mocks: closed-book problem solving.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitions: UPSC and related -->
+  <section id="competitive">
+    <h3>🎯 UPSC & Competitive Exams</h3>
+    <div class="card">
+      <p class="small">Focus: Syllabus-first (NCERTs), current affairs, answer-writing practice, and optional subject mastery.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://www.upsc.gov.in" target="_blank">UPSC — Official Website (notifications & papers)</a><span class="chip">Official</span></div>
+        <div class="resource"><a href="https://www.theiashub.com/free-resources" target="_blank">TheIAShub — Free curated UPSC resources</a><span class="chip">Curated</span></div>
+        <div class="resource"><a href="https://www.clearias.com" target="_blank">ClearIAS — Free study material & mock tests</a><span class="chip">Mocks</span></div>
+        <div class="resource"><a href="https://www.pib.gov.in" target="_blank">Press Information Bureau (PIB) — Govt releases</a><span class="chip">Current Affairs</span></div>
+        <div class="resource"><a href="https://www.prsindia.org" target="_blank">PRS Legislative Research — Bills & Analysis</a><span class="chip">Reference</span></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>UPSC strategy (1-year plan summary)</strong>
+        <ol style="margin:8px 0 0 18px">
+          <li>Months 1–4: NCERTs + basic books + daily current affairs.</li>
+          <li>Months 5–8: Answer-writing, optional subject deep dive.</li>
+          <li>Months 9–12: Full mocks, interview prep, revision.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEE / NEET -->
+  <section id="jee-neet">
+    <h3>🧪 JEE / NEET (Entrance)</h3>
+    <div class="card">
+      <p class="small">Focus: strong fundamentals (NCERT for NEET), problem-solving speed, and previous year papers.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://nta.ac.in" target="_blank">NTA — Official (JEE Main / NEET info & papers)</a><span class="chip">Official</span></div>
+        <div class="resource"><a href="https://sathee.prutor.ai/" target="_blank">SATHEE — Govt-backed coaching platform</a><span class="chip">Coaching</span></div>
+        <div class="resource"><a href="https://www.physicsgalaxy.com" target="_blank">Physics Galaxy — Extensive physics video lectures</a><span class="chip">Videos</span></div>
+        <div class="resource"><a href="https://vedantu.com/study-material" target="_blank">Vedantu — Free PDFs & notes</a><span class="chip">Notes</span></div>
+        <div class="resource"><a href="https://www.khanacademy.org/science" target="_blank">Khan Academy — Concept videos</a><span class="chip">Concepts</span></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>JEE/NEET quick plan</strong>
+        <ul style="margin:8px 0 0 18px">
+          <li>Daily: 3–6 hours focused practice (topic-wise).</li>
+          <li>Weekly: one full-length mock under exam conditions.</li>
+          <li>Monthly: analyze errors, revise weak topics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GATE -->
+  <section id="gate">
+    <h3>⚙️ GATE (Graduate Aptitude Test in Engineering)</h3>
+    <div class="card">
+      <p class="small">Focus: core subject mastery, previous year problems, and application-oriented practice.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://gate.iitb.ac.in" target="_blank">GATE — Official (IIT Bombay gateway)</a><span class="chip">Official</span></div>
+        <div class="resource"><a href="https://gateoverflow.in" target="_blank">GateOverflow — Community & PYQs</a><span class="chip">PYQs</span></div>
+        <div class="resource"><a href="https://nptel.ac.in" target="_blank">NPTEL — Advanced lectures</a><span class="chip">Courses</span></div>
+      </div>
+
+      <div style="margin-top:12px"><strong>GATE study tips</strong>
+        <ul style="margin:8px 0 0 18px">
+          <li>Deeply solve previous year GATE papers (understand patterns).</li>
+          <li>Make formula sheets for quick revision.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SSC & Banking -->
+  <section id="ssc-banking">
+    <h3>🏛️ SSC, Banking & Government Jobs</h3>
+    <div class="card">
+      <p class="small">Focus: speed & accuracy in aptitude, strong general awareness, and strategy for tiered exams.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://ssc.nic.in" target="_blank">SSC — Official (CGL, CHSL, etc.)</a><span class="chip">Official</span></div>
+        <div class="resource"><a href="https://www.bankexamstoday.com" target="_blank">Bank Exam Guides & PYQs</a><span class="chip">Banking</span></div>
+        <div class="resource"><a href="https://www.adda247.com" target="_blank">Adda247 — Courses & practice</a><span class="chip">Prep</span></div>
+        <div class="resource"><a href="https://gradeup.com" target="_blank">Gradeup / BYJU'S Exam Prep — Notes & tests</a><span class="chip">Mocks</span></div>
+      </div>
+
+      <div style="margin-top:12px"><strong>Strategy</strong>
+        <ul style="margin:8px 0 0 18px">
+          <li>Topic-strength drills + daily current affairs summary.</li>
+          <li>Time-management practice for tiered stages.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAT -->
+  <section id="cat">
+    <h3>📊 CAT & MBA Entrance</h3>
+    <div class="card">
+      <p class="small">Focus: Quantitative aptitude, verbal ability, data interpretation, and mock series.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://iimcat.ac.in" target="_blank">IIM CAT — Official</a><span class="chip">Official</span></div>
+        <div class="resource"><a href="https://www.careers360.com" target="_blank">Careers360 — Prep resources & mock tests</a><span class="chip">Prep</span></div>
+        <div class="resource"><a href="https://www.careerlauncher.com" target="_blank">Career Launcher — Strategy & tests</a><span class="chip">Mocks</span></div>
+      </div>
+
+      <div style="margin-top:12px"><strong>CAT plan</strong>
+        <ul style="margin:8px 0 0 18px">
+          <li>Daily drills: 1–2 quant topics, 1 verbal passage.</li>
+          <li>Weekly: 1 full mock + thorough analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="library">
+    <h3>📚 Mega Library & Downloads</h3>
+    <div class="card">
+      <p class="small">Curated free sources, official PDFs, and playlists. Use these as your base — then add coaching notes or solved papers you trust.</p>
+
+      <div class="links">
+        <div class="resource"><a href="https://ndl.iitkgp.ac.in" target="_blank">NDLI — National Digital Library of India</a><span class="chip">Library</span></div>
+        <div class="resource"><a href="https://epathshala.nic.in" target="_blank">ePathshala — NCERT books & media</a><span class="chip">NCERT</span></div>
+        <div class="resource"><a href="https://ncert.nic.in/textbook.php" target="_blank">NCERT official textbooks (download)</a><span class="chip">NCERT</span></div>
+        <div class="resource"><a href="https://archive.org/details/texts" target="_blank">Internet Archive — historical textbooks</a><span class="chip">Archive</span></div>
+        <div class="resource"><a href="https://www.youtube.com" target="_blank">YouTube — lecture playlists (search by topic)</a><span class="chip">Videos</span></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <strong>How to use the library</strong>
+        <ol style="margin:8px 0 0 18px">
+          <li>Identify your syllabus and map to NDLI / NCERT chapters.</li>
+          <li>Download PDFs for offline study (keep a folder by subject).</li>
+          <li>Create a revision calendar using weekly goals.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Plans generator (simple interactive) -->
+  <section id="plans">
+    <h3>🧭 Personalized Study Plan (quick generator)</h3>
+    <div class="card">
+      <p class="small">Choose exam, days available, and hours per day — get a quick plan skeleton you can follow.</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <select id="examSelect" style="padding:10px;border-radius:8px;border:1px solid rgba(3,37,76,0.08);min-width:180px">
+          <option>10th / Board</option>
+          <option>Intermediate</option>
+          <option>B.Tech</option>
+          <option>UPSC</option>
+          <option>JEE</option>
+          <option>NEET</option>
+          <option>GATE</option>
+          <option>SSC/Banking</option>
+          <option>CAT</option>
+        </select>
+
+        <input id="daysInput" type="number" placeholder="Days available" value="30" style="padding:10px;border-radius:8px;border:1px solid rgba(3,37,76,0.08);width:140px"/>
+
+        <input id="hoursInput" type="number" placeholder="Hours/day" value="3" style="padding:10px;border-radius:8px;border:1px solid rgba(3,37,76,0.08);width:140px"/>
+
+        <a class="btn" href="#" id="genBtn">Generate Plan</a>
+        <a class="btn secondary" href="#" id="copyBtn">Copy Plan</a>
+      </div>
+
+      <div id="planOut" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <!-- ADDED: solwave caption in footer (white, animated) -->
+  <span class="solwave-caption">To the one who makes the sky and the sunset eternal ✨</span>
+  <div style="font-weight:700">Solwave — Built for learners in India</div>
+  <div style="margin-top:6px;font-size:13px;opacity:0.9">© 2025 • All links curated from reputable sources. Replace with your PDFs or uploads in production.</div>
+</footer>
+
+<script>
+  // Simple plan generator logic (unchanged)
+  function getModulesFor(exam){
+    exam = exam.toLowerCase();
+    if(exam.includes('upsc')) return ['Polity','History','Geography','Economy','Environment','Current Affairs','Optional Subject'];
+    if(exam.includes('jee')) return ['Mechanics','Electrodynamics','Thermodynamics','Organic Chemistry','Mathematics - Calculus','Problem Practice'];
+    if(exam.includes('neet')) return ['Botany','Zoology','Physics','Chemistry','MCQ Practice'];
+    if(exam.includes('gate')) return ['Core Concepts','Previous Year Problems','Engineering Maths','Application Questions'];
+    if(exam.includes('b.tech')) return ['Core Subjects','Lab Practice','Project Work','Coding / Implementation'];
+    if(exam.includes('cat')) return ['Quantitative Aptitude','Verbal Ability','Data Interpretation','Mock Tests'];
+    if(exam.includes('ssc')||exam.includes('banking')) return ['Quant Aptitude','General Awareness','Reasoning','Previous Year Papers'];
+    return ['Syllabus Mapping','Core Concepts','Practice Questions','Revision & Mock Tests'];
+  }
+
+  document.getElementById('genBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    const exam = document.getElementById('examSelect').value;
+    const days = Math.max(7, parseInt(document.getElementById('daysInput').value||30));
+    const hrs = Math.max(1, parseFloat(document.getElementById('hoursInput').value||3));
+    const modules = getModulesFor(exam);
+    // build plan skeleton
+    const perModuleDays = Math.max(1, Math.floor(days/modules.length));
+    let out = '<div class="card"><strong>Plan: '+exam+'</strong><p class="small">Duration: '+days+' days • '+hrs+' hrs/day</p>';
+    out += '<ol style="margin:10px 0 0 18px">';
+    let day=1;
+    for(let m of modules){
+      const d = Math.min(perModuleDays, days - (day-1));
+      out += '<li><strong>'+m+'</strong> — Days '+day+' to '+(day+d-1)+' • '+(Math.max(0, (hrs*0.65).toFixed(1)))+' hrs study + practice</li>';
+      day += d;
+      if(day>days) break;
+    }
+    if(day<=days) out += '<li>Revision & Full-length mocks — Days '+day+' to '+days+'</li>';
+    out += '</ol><div style="margin-top:10px"><strong>Daily routine suggestion:</strong><pre>• Warmup: 10-20 mins (formula / notes review)\n• Core study: 60-80% of hours (deep focus)\n• Practice: 20-30% of hours (MCQs / problems)\n• Doubt-fix: 20-30 mins\n• Short revision before sleep: 15-20 mins</pre></div></div>';
+    document.getElementById('planOut').innerHTML = out;
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    const text = document.getElementById('planOut').innerText || '';
+    if(!text.trim()){ alert('Generate a plan first'); return; }
+    navigator.clipboard.writeText(text).then(()=> alert('Plan copied to clipboard'));
+  });
+</script>
+
+</body>
+</html>
