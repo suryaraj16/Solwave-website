@@ -67,7 +67,15 @@ SSC Page: Sections + pattern + material
 
 https://suryaraj16.github.io/Solwave-website/
 
+# SOLWAVE – Preparation Hub
 
+Download and install the Android application using the link below.
+
+[📲 **Download SOLWAVE APK**](https://github.com/suryaraj16/Solwave-website/releases/download/V1.0.0/solwave_preparation_hub.apk)
+
+
+
+Click above to download and install the app.
 
 
 
